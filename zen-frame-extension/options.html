@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Zen Frame Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0 20px 60px;
+    }
+    h1 { font-size: 22px; }
+    h2 { font-size: 15px; color: #94a3b8; margin-top: 32px; }
+    p.hint { color: #64748b; font-size: 13px; margin-top: -6px; }
+    textarea, input[type=text] {
+      width: 100%;
+      box-sizing: border-box;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-family: monospace;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .radio-row { display: flex; gap: 20px; margin: 8px 0; }
+    .radio-row label { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    label.checkbox { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 10px 0; }
+    button#saveBtn {
+      margin-top: 24px;
+      padding: 12px 24px;
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button#saveBtn:hover { background: #16a34a; }
+    #savedMsg { margin-left: 12px; color: #22c55e; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>🎓 Zen Frame Settings</h1>
+
+  <h2>Mode</h2>
+  <div class="radio-row">
+    <label><input type="radio" name="mode" value="blocklist" /> Blocklist — hide videos matching entertainment keywords</label>
+  </div>
+  <div class="radio-row">
+    <label><input type="radio" name="mode" value="strict" /> Strict — hide everything except videos matching study keywords</label>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" id="blockShorts" /> Hide YouTube Shorts entirely
+  </label>
+
+  <h2>Study keywords (comma or newline separated)</h2>
+  <p class="hint">In Strict mode, a video must match one of these to be shown. In Blocklist mode, matching one of these protects a video even if it also matches an entertainment keyword.</p>
+  <textarea id="studyKeywords"></textarea>
+
+  <h2>Entertainment keywords</h2>
+  <p class="hint">Used in Blocklist mode — videos matching these (and no study keyword) get hidden.</p>
+  <textarea id="entertainmentKeywords"></textarea>
+
+  <h2>Always show these channels (whitelist)</h2>
+  <p class="hint">One channel name per line. Overrides everything else.</p>
+  <textarea id="whitelistChannels"></textarea>
+
+  <h2>Always hide these channels (blacklist)</h2>
+  <textarea id="blacklistChannels"></textarea>
+
+  <div>
+    <button id="saveBtn">Save settings</button>
+    <span id="savedMsg" style="display:none;">Saved ✓</span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
